@@ -1,0 +1,52 @@
+# Muse / Meta AI 全量分流规则（Quantumult X [filter_local] / [filter_remote]）
+# 整理时间：2026-10-05；整合来源：
+# - muse.ai 实测 CSP（直连抓取，含 chat 网关、CDN、支付、上报域名）
+# - deezertidal/QuantumultX-Rewrite（rule/MetaAI.list）、VPSDance/ai-proxy-rules 等社区规则
+# - 2026-10-05 补：RuleGo AI.list（ConnersHua）、墨鱼 Ai.yaml（ddgksf2013）
+#   已对比黑名单/神机等社区清单——无 MetaAI/Muse 专项分节，其余 Meta 域名均被上文覆盖
+# 说明：
+# - 每条规则末尾的 PROXY 是圈X内置策略占位（语法要求必须带策略名，非自定义策略组）；
+#  在圈X资源设置里打开「策略偏好」，选择你自己的策略组（如 Muse）即可覆盖它
+# - 订阅示例：https://raw.githubusercontent.com/zzzhxi/Rule-set/main/muse.list, tag=Muse分流, force-policy=Muse, enabled=true
+# - facebook.com / instagram.com / fbcdn.net 等 Meta 通用基建后缀未收录（会被其他 App 共用，按需自行添加）；
+#  但登录链路的 www.facebook.com 与 graph.facebook.com 经用户 2026-10-06 批准单独加入（精确 HOST，不波及其他）
+
+# ---- 核心服务 ----
+HOST-SUFFIX,muse.ai,PROXY
+# 主站、api.muse.ai、auth.muse.ai（登录跳转）、introducing.muse.ai
+HOST-SUFFIX,meta.ai,PROXY
+# Meta AI 聊天网关：gateway.meta.ai、edge-chat.meta.ai、shortwave.meta.ai（WebSocket）
+# 注：imagine.meta.com（Meta Imagine AI 生图，RuleGo AI.list）已被下方 meta.com 后缀覆盖
+# ---- 用户内容 CDN ----
+HOST-SUFFIX,metaaiusercontent.com,PROXY
+# *.h/s/cf.metaaiusercontent.com（图片/文件，CSP 实测）
+HOST-SUFFIX,ecto1usercontent.com,PROXY
+# *.s/cf.ecto1usercontent.com（CSP 实测）
+HOST-SUFFIX,meta-agents-apps.workers.dev,PROXY
+# Meta agents 应用（CSP frame-src 实测，Cloudflare Workers 托管）
+HOST-SUFFIX,metaaivm.com,PROXY
+# 社区 MetaAI 清单收录（Meta AI VM 相关基建）
+# ---- 隐私中继（OHTTP）----
+HOST,meta-ohttp-config-prod.fastly-edge.com,PROXY
+HOST,meta-ohttp-relay-prod.fastly-edge.com,PROXY
+# Meta AI 隐私中继（Fastly 托管），墨鱼 Ai.yaml「Muse AI」分节
+# ---- 错误上报 ----
+HOST,o4509963614355457.ingest.us.sentry.io,PROXY
+# Muse 网页端 Sentry 上报（CSP report-uri 实测，精确到项目避免误伤其他 App）
+# ---- Meta 账号登录 ----
+HOST,www.facebook.com,PROXY
+# 2026-10-06 用户决定加入：Muse 登录 302 跳转的 Facebook 登录页（实测 auth.muse.ai → www.facebook.com/aymh/redirect-cycle/）
+HOST,graph.facebook.com,PROXY
+# 2026-10-06 用户决定加入：Meta Graph API，登录后拉取 Meta 账号资料（名字/头像/账号 ID）
+HOST-SUFFIX,meta.com,PROXY
+# 2026-10-05 用户决定收全：覆盖 auth.meta.com（Meta 统一账号登录域，实测 302 跳转至
+# www.facebook.com/aymh/redirect-cycle/，与 auth.muse.ai 同链路）及 meta.com 下全部子域
+# ---- 可选：Llama 开发者生态 ----
+# HOST-SUFFIX,llama.com
+# HOST-SUFFIX,llamameta.net
+# HOST-SUFFIX,ai.meta.com
+# HOST-SUFFIX,developer.meta.com
+# ---- 可选：应用内支付（Stripe Link，范围较宽，按需开）----
+# HOST-SUFFIX,stripe.com
+# HOST-SUFFIX,stripecdn.com
+# HOST-SUFFIX,stripe.network
