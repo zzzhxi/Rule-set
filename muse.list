@@ -26,6 +26,8 @@ HOST-SUFFIX,meta-agents-apps.workers.dev,PROXY
 # Meta agents 应用（CSP frame-src 实测，Cloudflare Workers 托管）
 HOST-SUFFIX,metaaivm.com,PROXY
 # 社区 MetaAI 清单收录（Meta AI VM 相关基建）
+HOST-SUFFIX,vibes.ai,PROXY
+# Meta AI 的 Vibes AI 视频流产品：VPSDance meta-ai 2026-12-02 收录；其站点 Sentry 上报项目号与 Muse 相同、连接 *.meta.ai，用户 2026-12-06 批准加入
 # ---- 隐私中继（OHTTP）----
 HOST,meta-ohttp-config-prod.fastly-edge.com,PROXY
 HOST,meta-ohttp-relay-prod.fastly-edge.com,PROXY
